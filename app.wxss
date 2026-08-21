@@ -1,0 +1,17 @@
+/* app.wxss - 全局面包工坊主题 */
+page {
+  background: #fff6e6;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  color: #5b4636;
+}
+
+.btn-reset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: normal;
+}
+.btn-reset::after {
+  border: none;
+}

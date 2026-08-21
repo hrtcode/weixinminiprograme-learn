@@ -1,0 +1,132 @@
+/* pages/quest/quest.wxss */
+.page { padding: 32rpx 32rpx 60rpx; }
+.header { text-align: center; padding: 16rpx 0 8rpx; }
+.title { font-size: 44rpx; font-weight: bold; color: #8a5a2b; }
+.sub { font-size: 24rpx; color: #b08968; margin-top: 8rpx; }
+
+.status-bar {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 22rpx 0;
+  margin: 20rpx 0;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.status-item { font-size: 28rpx; color: #8a5a2b; font-weight: bold; }
+
+.focus-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 28rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+  margin-top: 20rpx;
+}
+.focus-emoji { font-size: 100rpx; }
+.focus-name { font-size: 30rpx; font-weight: bold; color: #5b4636; margin-top: 12rpx; }
+.focus-timer { font-size: 88rpx; font-weight: bold; color: #8a5a2b; margin: 16rpx 0; }
+.focus-timer.overtime { color: #ef7d54; }
+.focus-tip { font-size: 24rpx; color: #b08968; margin-bottom: 28rpx; }
+.focus-btns { display: flex; flex-direction: column; }
+.focus-btn {
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+.focus-btn.primary { background: #f0a868; color: #fff; }
+.focus-btn.danger { background: #fff; color: #e57373; border: 2rpx solid #f3c0c0; }
+
+.add-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.form-label { font-size: 26rpx; color: #8a5a2b; margin: 12rpx 0 10rpx; }
+.input {
+  background: #fff6e6;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #5b4636;
+}
+.add-btn {
+  margin-top: 24rpx;
+  background: #f0a868;
+  color: #fff;
+  text-align: center;
+  padding: 22rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.list-title { font-size: 28rpx; font-weight: bold; color: #8a5a2b; margin: 28rpx 0 14rpx; }
+.empty { font-size: 24rpx; color: #b08968; text-align: center; padding: 20rpx 0; }
+.monster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin-bottom: 14rpx;
+  box-shadow: 0 4rpx 12rpx rgba(180, 140, 90, 0.12);
+}
+.monster-info { flex: 1; }
+.monster-name { font-size: 28rpx; font-weight: bold; color: #5b4636; }
+.monster-meta { font-size: 22rpx; color: #b08968; margin-top: 4rpx; }
+.monster-actions { display: flex; }
+.monster-btn {
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 26rpx;
+  margin-left: 10rpx;
+}
+.monster-btn.go { background: #f0a868; color: #fff; }
+.monster-btn.del { background: #fbe3dc; color: #d2691e; }
+
+.treasure-row {
+  font-size: 26rpx;
+  color: #5b4636;
+  line-height: 1.6;
+  background: #fff;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.mask {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(60, 40, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.dialog {
+  width: 76%;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+.dialog-emoji { font-size: 100rpx; }
+.dialog-title { font-size: 34rpx; font-weight: bold; color: #8a5a2b; margin-top: 16rpx; }
+.dialog-sub { font-size: 26rpx; color: #b08968; margin-top: 12rpx; }
+.dialog-btn {
+  margin-top: 32rpx;
+  background: #f0a868;
+  color: #fff;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}

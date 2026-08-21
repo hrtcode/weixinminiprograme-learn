@@ -1,0 +1,70 @@
+<!-- pages/pet/pet.wxml -->
+<view class="page">
+  <view class="hero">
+    <view class="pet-emoji {{statusClass}}" bindtap="rename">{{emoji}}</view>
+    <view class="pet-name" bindtap="rename">{{name}} <text class="edit">✎</text></view>
+    <view class="pet-meta">Lv.{{level}} · {{stage}} · {{speciesLabel}}</view>
+    <view class="status-text">{{statusText}}</view>
+    <view class="hero-btns">
+      <view class="mini-btn" bindtap="rename">✎ 改名</view>
+      <view class="mini-btn" bindtap="doSwitch">🔄 换宠物</view>
+    </view>
+  </view>
+
+  <view class="card bars">
+    <view class="bar-row">
+      <text class="bar-label">饱食</text>
+      <view class="bar"><view class="bar-fill hunger" style="width:{{hunger}}%"></view></view>
+    </view>
+    <view class="bar-row">
+      <text class="bar-label">心情</text>
+      <view class="bar"><view class="bar-fill mood" style="width:{{mood}}%"></view></view>
+    </view>
+    <view class="bar-row">
+      <text class="bar-label">精力</text>
+      <view class="bar"><view class="bar-fill energy" style="width:{{energy}}%"></view></view>
+    </view>
+    <view class="cookie-row">🍪 饼干：{{cookies}}（降妖 / 烤面包获得）</view>
+  </view>
+
+  <view wx:if="{{eventText}}" class="event">{{eventText}}</view>
+
+  <view class="actions">
+    <view class="act {{canFeed ? '' : 'disabled'}}" bindtap="doFeed">
+      <view class="act-emoji">🍪</view>
+      <view class="act-name">喂食</view>
+      <view class="act-cost">-1🍪</view>
+    </view>
+    <view class="act" bindtap="doStroke">
+      <view class="act-emoji">✋</view>
+      <view class="act-name">抚摸</view>
+    </view>
+    <view class="act" bindtap="doPlay">
+      <view class="act-emoji">🎾</view>
+      <view class="act-name">玩耍</view>
+    </view>
+    <view class="act" bindtap="doSleep">
+      <view class="act-emoji">{{sleeping ? '⏰' : '😴'}}</view>
+      <view class="act-name">{{sleeping ? '醒来' : '睡觉'}}</view>
+    </view>
+    <view class="act" bindtap="doBath">
+      <view class="act-emoji">🛁</view>
+      <view class="act-name">洗澡</view>
+    </view>
+    <view class="act" bindtap="doWalk">
+      <view class="act-emoji">🚶</view>
+      <view class="act-name">散步</view>
+    </view>
+    <view class="act" bindtap="doTrain">
+      <view class="act-emoji">📚</view>
+      <view class="act-name">训练</view>
+    </view>
+    <view class="act {{canGift ? '' : 'disabled'}}" bindtap="doGift">
+      <view class="act-emoji">🎁</view>
+      <view class="act-name">礼物</view>
+      <view class="act-cost">-5🍪</view>
+    </view>
+  </view>
+
+  <view class="tip">💡 太久不喂会饿肚子，饿了心情变差还会生病哦。多陪它玩、训练能攒经验升级进化！想换个造型？点「换宠物」即可，等级和饼干都保留～</view>
+</view>

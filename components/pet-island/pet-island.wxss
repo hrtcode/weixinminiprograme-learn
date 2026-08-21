@@ -1,0 +1,78 @@
+/* components/pet-island/pet-island.wxss */
+/* 根节点即 fixed，相对页面视口定位；动态 top 由 js 设置（胶囊下方） */
+.island {
+  position: fixed;
+  right: 24rpx;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  max-width: 110rpx;
+  background: rgba(35, 28, 22, 0.86);
+  border-radius: 60rpx;
+  padding: 12rpx 16rpx;
+  box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.28);
+  color: #fff7ec;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: max-width 0.32s ease, padding 0.32s ease, background 0.3s ease;
+}
+.island.expanded {
+  max-width: 460rpx;
+  padding: 16rpx 24rpx;
+}
+.island-emoji {
+  font-size: 56rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.island-body {
+  margin-left: 16rpx;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.28s ease 0.08s;
+}
+.island.expanded .island-body {
+  opacity: 1;
+}
+.island-lv {
+  font-size: 22rpx;
+  font-weight: bold;
+}
+.island-hp {
+  width: 220rpx;
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 8rpx;
+  margin: 8rpx 0;
+  overflow: hidden;
+}
+.island-hp-fill {
+  height: 100%;
+  background: #f0a868;
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
+}
+.island-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20rpx;
+}
+.island-go {
+  color: #ffd9a0;
+  font-weight: bold;
+}
+
+/* 状态小动画 */
+.island.status-hungry {
+  animation: island-shake 0.6s ease-in-out infinite;
+}
+.island.status-sick {
+  filter: grayscale(0.65);
+  opacity: 0.92;
+}
+@keyframes island-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5rpx); }
+  75% { transform: translateX(5rpx); }
+}

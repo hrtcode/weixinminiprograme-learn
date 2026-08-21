@@ -1,0 +1,115 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="header">
+    <view class="shop-title">🥐 记忆面包工坊</view>
+    <view class="shop-sub">把错题和知识点，烤成香喷喷的面包</view>
+  </view>
+
+  <view class="stat-bar">
+    <view class="stat">
+      <text class="stat-num">{{freshCount}}</text>
+      <text class="stat-label">新鲜</text>
+    </view>
+    <view class="stat">
+      <text class="stat-num">{{expiredCount}}</text>
+      <text class="stat-label">待复烤</text>
+    </view>
+    <view class="stat">
+      <text class="stat-num">{{totalCount}}</text>
+      <text class="stat-label">总数</text>
+    </view>
+    <view class="stat medal-stat" bindtap="goSandwich">
+      <text class="stat-num">🏅{{medalCount}}</text>
+      <text class="stat-label">免死金牌</text>
+    </view>
+  </view>
+
+  <!-- 宠物入口 -->
+  <view class="pet-bar" bindtap="goPet">
+    <view class="pet-emoji">{{petEmoji}}</view>
+    <view class="pet-info">
+      <view class="pet-name">{{petName}}<text class="pet-lv">Lv.{{petLevel}}·{{petStage}}</text></view>
+      <view class="pet-status">{{petStatusText}}</view>
+    </view>
+    <view class="pet-cookie">🍪 {{petCookies}}</view>
+    <view class="pet-go">去看看 ›</view>
+  </view>
+
+  <view wx:if="{{breads.length === 0}}" class="empty">
+    <view class="empty-emoji">🍞</view>
+    <view class="empty-text">货架还空空的</view>
+    <view class="empty-sub">点击下方按钮，烤出第一块面包吧！</view>
+  </view>
+
+  <view class="shelf">
+    <view
+      wx:for="{{breads}}"
+      wx:key="id"
+      class="bread-card {{item.fresh ? '' : 'expired'}}"
+      data-id="{{item.id}}"
+      bindtap="onTapBread"
+    >
+      <view wx:if="{{!item.fresh}}" class="reheat-badge">复烤</view>
+      <view class="bread-emoji">{{item.emoji}}</view>
+      <view class="bread-name">{{item.name}}</view>
+      <view class="bread-tag tag-{{item.difficulty}}">{{diffLabel[item.difficulty]}}</view>
+      <view class="bread-status">{{item.statusText}}</view>
+      <view class="bread-remain">{{item.remainText}}</view>
+    </view>
+  </view>
+
+  <view class="sandwich-btn" bindtap="goSandwich">🥪 学霸三明治（{{freshCount}}/5）</view>
+  <view class="add-btn" bindtap="goAdd">＋ 烤一块新面包</view>
+</view>
+
+<!-- 复烤 / 自测弹窗：点开面包自动出题 -->
+<view wx:if="{{showReview}}" class="mask" bindtap="closeReview">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-close" bindtap="closeReview">✕</view>
+
+    <view class="sheet-card">
+      <view class="bread-emoji {{reviewBread.fresh ? '' : 'gray'}}">{{reviewBread.emoji}}</view>
+      <view class="bread-name">{{reviewBread.name}}</view>
+      <view wx:if="{{reviewBread.content}}" class="sheet-note">📖 {{reviewBread.content}}</view>
+      <view wx:if="{{!reviewDone}}" class="sheet-del" catchtap="deleteBread">🗑 删除这块面包</view>
+    </view>
+
+    <!-- 出题加载态 -->
+    <view wx:if="{{reviewLoading}}" class="quiz-card loading">
+      <view class="loading-emoji">🤖</view>
+      <view class="loading-text">AI 正在为你出题…</view>
+    </view>
+
+    <!-- 题目区 -->
+    <view wx:elif="{{!reviewDone}}" class="quiz-card">
+      <view class="quiz-head">
+        <text class="quiz-title">{{reviewWasExpired ? '复烤小题' : '自测小题'}}</text>
+        <text wx:if="{{reviewSource === 'ai'}}" class="badge badge-ai">AI 出题</text>
+        <text wx:elif="{{reviewSource === 'self'}}" class="badge badge-self">我的题</text>
+        <text wx:else class="badge badge-trivia">随机题</text>
+      </view>
+      <view class="quiz-q">{{reviewQuestion}}</view>
+      <input
+        class="quiz-input"
+        placeholder="在这里写下你的答案"
+        value="{{reviewInput}}"
+        bindinput="onReviewInput"
+        confirm-type="done"
+      />
+      <view wx:if="{{reviewWrong}}" class="wrong-tip">✗ 不对哦，再想想～</view>
+      <view class="row-btns">
+        <view class="ghost-btn" bindtap="regenerateReview">🎲 换一题</view>
+        <view class="check-btn" bindtap="checkReview">{{reviewWasExpired ? '答对复烤' : '记对啦'}}</view>
+      </view>
+    </view>
+
+    <!-- 成功 -->
+    <view wx:else class="done-card">
+      <view class="done-emoji">{{reviewWasExpired ? '🍞✨' : '✅'}}</view>
+      <view class="done-text">{{reviewWasExpired ? '复烤成功，面包又新鲜啦！' : '记对啦，掌握得不错！'}}</view>
+      <view wx:if="{{reviewRemainText}}" class="done-sub">下次保鲜提醒：{{reviewRemainText}}</view>
+      <view class="done-btn" bindtap="closeReview">返回货架</view>
+    </view>
+  </view>
+</view>

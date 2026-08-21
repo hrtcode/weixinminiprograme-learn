@@ -1,0 +1,17 @@
+<!-- components/pet-island/pet-island.wxml -->
+<!-- 常驻右上角的「灵动岛」：默认收起成小药丸，点击展开看状态，再点进入宠物页 -->
+<view
+  class="island {{expanded ? 'expanded' : ''}} status-{{statusClass}}"
+  style="top:{{topRpx}}rpx;"
+  catchtap="onTap"
+>
+  <view class="island-emoji">{{emoji}}</view>
+  <view class="island-body">
+    <view class="island-lv">Lv.{{level}} · {{speciesLabel}}</view>
+    <view class="island-hp"><view class="island-hp-fill" style="width:{{hunger}}%"></view></view>
+    <view class="island-foot">
+      <text class="island-cookie">🍪 {{cookies}}</text>
+      <text class="island-go">进入 ›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/morning/morning",
+    "pages/quest/quest",
+    "pages/calendar/calendar",
+    "pages/stats/stats",
+    "pages/add/add",
+    "pages/sandwich/sandwich",
+    "pages/pet/pet"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f7c873",
+    "navigationBarTitleText": "记忆面包工坊",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff6e6"
+  },
+  "tabBar": {
+    "color": "#b08968",
+    "selectedColor": "#8a5a2b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "🍞 货架" },
+      { "pagePath": "pages/morning/morning", "text": "🔔 集结" },
+      { "pagePath": "pages/quest/quest", "text": "⚔️ 降妖" },
+      { "pagePath": "pages/calendar/calendar", "text": "📅 日历" },
+      { "pagePath": "pages/stats/stats", "text": "📊 统计" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "pet-island": "/components/pet-island/pet-island"
+  }
+}

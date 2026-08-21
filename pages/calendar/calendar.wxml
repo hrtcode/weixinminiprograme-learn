@@ -1,0 +1,47 @@
+<!-- pages/calendar/calendar.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="header">
+    <view class="title">📅 复习日历</view>
+    <view class="sub">每天有哪些面包到期，一目了然</view>
+  </view>
+
+  <view class="month-bar">
+    <view class="month-btn" bindtap="prevMonth">‹</view>
+    <view class="month-label">{{year}} 年 {{month}} 月</view>
+    <view class="month-btn" bindtap="nextMonth">›</view>
+  </view>
+
+  <view class="week-row">
+    <view class="week-cell">日</view>
+    <view class="week-cell">一</view>
+    <view class="week-cell">二</view>
+    <view class="week-cell">三</view>
+    <view class="week-cell">四</view>
+    <view class="week-cell">五</view>
+    <view class="week-cell">六</view>
+  </view>
+
+  <view class="grid">
+    <view
+      wx:for="{{days}}"
+      wx:key="index"
+      class="cell {{item ? '' : 'blank'}} {{item && item.isToday ? 'today' : ''}} {{item && item.count > 0 ? 'has-due' : ''}} {{item && selected === item.key ? 'selected' : ''}}"
+      data-key="{{item ? item.key : ''}}"
+      bindtap="pickDay"
+    >
+      <view wx:if="{{item}}" class="cell-day">{{item.day}}</view>
+      <view wx:if="{{item && item.count > 0}}" class="cell-dot">{{item.count}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{selected}}" class="detail">
+    <view class="detail-title">{{selected}} 到期的面包</view>
+    <view wx:if="{{selectedList.length === 0}}" class="detail-empty">这天没有到期面包</view>
+    <view wx:for="{{selectedList}}" wx:key="id" class="detail-row">
+      <text class="detail-emoji">{{item.emoji}}</text>
+      <text class="detail-name">{{item.name}}</text>
+      <text class="detail-state {{item.fresh ? 'fresh' : 'expired'}}">{{item.fresh ? '待到期' : '已过期'}}</text>
+    </view>
+  </view>
+</view>

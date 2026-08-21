@@ -1,0 +1,87 @@
+/* pages/calendar/calendar.wxss */
+.page { padding: 32rpx 24rpx 60rpx; }
+.header { text-align: center; padding: 16rpx 0 8rpx; }
+.title { font-size: 44rpx; font-weight: bold; color: #8a5a2b; }
+.sub { font-size: 24rpx; color: #b08968; margin-top: 8rpx; }
+
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20rpx 0 8rpx;
+  background: #fff;
+  border-radius: 50rpx;
+  padding: 12rpx 24rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.month-btn { font-size: 44rpx; color: #8a5a2b; padding: 0 24rpx; }
+.month-label { font-size: 30rpx; font-weight: bold; color: #5b4636; }
+
+.week-row { display: flex; margin-top: 8rpx; }
+.week-cell {
+  width: 14.28%;
+  text-align: center;
+  font-size: 24rpx;
+  color: #b08968;
+  padding: 8rpx 0;
+}
+
+.grid { display: flex; flex-wrap: wrap; }
+.cell {
+  width: 14.28%;
+  height: 88rpx;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.cell.blank { height: 88rpx; }
+.cell-day {
+  font-size: 30rpx;
+  color: #5b4636;
+}
+.cell.today .cell-day {
+  color: #fff;
+  background: #f0a868;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+}
+.cell.has-due { }
+.cell.selected { background: #fff6e6; border-radius: 16rpx; }
+.cell-dot {
+  position: absolute;
+  bottom: 8rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: #ef7d54;
+  border-radius: 16rpx;
+  padding: 0 8rpx;
+  line-height: 26rpx;
+}
+
+.detail {
+  margin-top: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.detail-title { font-size: 28rpx; font-weight: bold; color: #8a5a2b; margin-bottom: 12rpx; }
+.detail-empty { font-size: 24rpx; color: #b08968; padding: 12rpx 0; }
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f6eee0;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-emoji { font-size: 44rpx; }
+.detail-name { flex: 1; font-size: 28rpx; color: #5b4636; margin-left: 12rpx; }
+.detail-state { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; }
+.detail-state.fresh { background: #e6f4d7; color: #6b9c33; }
+.detail-state.expired { background: #fbe3dc; color: #d2691e; }

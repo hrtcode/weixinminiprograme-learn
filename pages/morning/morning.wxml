@@ -1,0 +1,68 @@
+<!-- pages/morning/morning.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="hero">
+    <view class="hero-emoji">🔔</view>
+    <view class="hero-title">早起集结号</view>
+    <view class="hero-sub">暑假不孤读，和搭子一起早起搞学习</view>
+  </view>
+
+  <!-- 未打卡 -->
+  <block wx:if="{{!checkedIn}}">
+    <view class="card">
+      <view wx:if="{{!windowOpen}}" class="tip">⏰ 起床窗口是 6:00-7:30，现在可「补卡」（积分减半）</view>
+      <view class="cam" bindtap="choosePhoto">
+        <image wx:if="{{photoPath}}" class="cam-img" src="{{photoPath}}" mode="aspectFill" />
+        <view wx:else class="cam-ph">📷 拍下今天要做的第一件小事</view>
+      </view>
+      <input class="goal-input" placeholder="今天的小目标，如：背20个单词" value="{{goal}}" bindinput="onGoal" />
+      <view class="checkin-btn" bindtap="doCheckIn">🌅 起床打卡</view>
+    </view>
+  </block>
+
+  <!-- 已打卡 -->
+  <block wx:else>
+    <view class="card">
+      <image wx:if="{{photoPath}}" class="shot" src="{{photoPath}}" mode="aspectFill" />
+      <view class="goal-text">🎯 今日目标：{{goal}}</view>
+      <view class="buddy">🤝 今日学习搭子：<text class="buddy-name">{{buddy}}</text></view>
+
+      <view class="row">
+        <view class="toggle {{myDone ? 'on' : ''}}" bindtap="toggleMyDone">{{myDone ? '✅ 我已完成目标' : '⬜ 我完成了目标'}}</view>
+        <view class="toggle {{buddyDone ? 'on' : ''}}" bindtap="toggleBuddyDone">{{buddyDone ? '🤝 搭子已上报完成' : '🤝 标记搭子完成'}}</view>
+      </view>
+      <view wx:if="{{doubleAwarded}}" class="double">🎉 双方都完成了，双倍积分已到账！</view>
+
+      <view class="points">⭐ 积分：{{points}}　🛡️ 免打扰卡：{{cards}}</view>
+
+      <view class="go-quest" bindtap="goQuest">⚔️ 去作业降妖记开始专注</view>
+      <view class="redeem {{points >= 50 ? '' : 'disabled'}}" bindtap="redeemCard">🛡️ 兑换免打扰卡（50积分）</view>
+      <view class="use {{cards > 0 ? '' : 'disabled'}}" bindtap="useCard">🤫 使用免打扰卡（屏蔽爸妈5分钟）</view>
+    </view>
+
+    <!-- 好友 / 搭子名单 -->
+    <view class="card">
+      <view class="sec-title">👥 我的学习搭子名单</view>
+      <view class="hint">搭子从这里随机抽。真实跨设备配对需云，这里是本地模拟。</view>
+      <view wx:for="{{roster}}" wx:key="*this" class="buddy-item">
+        <text>{{item}}</text>
+        <text class="del" data-name="{{item}}" bindtap="removeBuddy">✕</text>
+      </view>
+      <view wx:if="{{roster.length === 0}}" class="hint">还没有搭子，加几个名字吧～</view>
+      <view class="add-row">
+        <input class="buddy-input" placeholder="加搭子名字" value="{{newBuddy}}" bindinput="onNewBuddy" />
+        <view class="add-btn" bindtap="addBuddy">添加</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 免打扰中遮罩 -->
+  <view wx:if="{{resting}}" class="mask" catchtap="noop">
+    <view class="rest-card" catchtap="noop">
+      <view class="rest-emoji">🤫</view>
+      <view class="rest-title">免打扰中…</view>
+      <view class="rest-timer">{{restText}}</view>
+      <view class="rest-sub">爸妈请勿打扰，我在认真搞学习 📚</view>
+    </view>
+  </view>
+</view>

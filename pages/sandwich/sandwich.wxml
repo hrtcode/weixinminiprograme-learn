@@ -1,0 +1,39 @@
+<!-- pages/sandwich/sandwich.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="hero">
+    <view class="hero-emoji">🥪</view>
+    <view class="hero-title">学霸三明治</view>
+    <view class="hero-sub">攒齐5块新鲜面包即可合成，获得免死金牌</view>
+  </view>
+
+  <view class="stat-row">
+    <view class="stat-box">
+      <text class="num">{{freshCount}}/5</text>
+      <text class="lab">新鲜面包</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">🏅{{medalCount}}</text>
+      <text class="lab">免死金牌</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{sandwichCount}}</text>
+      <text class="lab">已合成</text>
+    </view>
+  </view>
+
+  <block wx:if="{{!resting}}">
+    <view class="make-btn {{canMake ? '' : 'disabled'}}" bindtap="make">🥪 合成学霸三明治（需5块新鲜）</view>
+    <view class="use-btn {{medalCount > 0 ? '' : 'disabled'}}" bindtap="useMedal">🏅 使用免死金牌，休息5分钟</view>
+    <view class="hint">免死金牌 = 做作业累了可名正言顺休息5分钟的小特权 🛋️</view>
+  </block>
+
+  <block wx:else>
+    <view class="rest-card">
+      <view class="rest-emoji">☕️</view>
+      <view class="rest-title">休息中…</view>
+      <view class="rest-timer">{{restText}}</view>
+      <view class="rest-sub">放下笔，喝口水，5分钟后满血回归 💪</view>
+    </view>
+  </block>
+</view>

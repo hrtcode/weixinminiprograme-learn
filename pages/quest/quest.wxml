@@ -1,0 +1,68 @@
+<!-- pages/quest/quest.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="header">
+    <view class="title">⚔️ 作业降妖记</view>
+    <view class="sub">把作业当妖怪，专注降妖，闯关升级</view>
+  </view>
+
+  <!-- 状态 -->
+  <view class="status-bar">
+    <view class="status-item">🪙 {{progress.coins}}</view>
+    <view class="status-item">❤️ {{progress.hp}}</view>
+    <view class="status-item">⚔️ {{progress.defeated}} 击杀</view>
+  </view>
+
+  <!-- 进行中的降妖 -->
+  <view wx:if="{{running}}" class="focus-card">
+    <view class="focus-emoji">👹</view>
+    <view class="focus-name">{{active.name}}</view>
+    <view class="focus-timer {{overtime ? 'overtime' : ''}}">{{remainText}}</view>
+    <view wx:if="{{overtime}}" class="focus-tip">时间到了！尽快完成算「平局」</view>
+    <view wx:else class="focus-tip">专注中…切出小程序会被判定「战败」哦</view>
+    <view class="focus-btns">
+      <view wx:if="{{!overtime}}" class="focus-btn primary" bindtap="finishEarly">✅ 提前完成（暴击）</view>
+      <view wx:else class="focus-btn primary" bindtap="finishDraw">✅ 完成（平局）</view>
+      <view class="focus-btn danger" bindtap="giveUp">🏳️ 放弃（战败）</view>
+    </view>
+  </view>
+
+  <!-- 新妖怪 -->
+  <view wx:else class="add-card">
+    <view class="form-label">👹 作业妖怪名称</view>
+    <input class="input" placeholder="例如：数学试卷·应用题大魔王" value="{{name}}" bindinput="onName" maxlength="30" />
+    <view class="form-label">预计完成时间（分钟）</view>
+    <input class="input" type="number" placeholder="30" value="{{minutes}}" bindinput="onMinutes" />
+    <view class="add-btn" bindtap="addQuest">召唤妖怪</view>
+  </view>
+
+  <!-- 妖怪列表 -->
+  <view class="list-title">👹 待降服的妖怪</view>
+  <view wx:if="{{quests.length === 0}}" class="empty">还没有妖怪，召唤一个吧！</view>
+  <view wx:for="{{quests}}" wx:key="id" class="monster-row">
+    <view class="monster-info">
+      <view class="monster-name">{{item.name}}</view>
+      <view class="monster-meta">
+        {{item.minutes}} 分钟 · {{item.status === 'done' ? '已击败' : item.status === 'failed' ? '已战败' : '待降服'}}
+      </view>
+    </view>
+    <view wx:if="{{item.status === 'todo'}}" class="monster-actions">
+      <text class="monster-btn go" data-id="{{item.id}}" catchtap="startQuest">开始降妖</text>
+      <text class="monster-btn del" data-id="{{item.id}}" catchtap="removeQuest">放走</text>
+    </view>
+  </view>
+
+  <!-- 冷知识宝箱 -->
+  <view wx:if="{{treasures.length > 0}}" class="list-title">🎁 冷知识宝箱</view>
+  <view wx:for="{{treasures}}" wx:key="*this" class="treasure-row">💡 {{item}}</view>
+
+  <!-- 结算弹窗 -->
+  <view wx:if="{{result}}" class="mask" bindtap="closeResult">
+    <view class="dialog" catchtap="noop">
+      <view class="dialog-emoji">{{result.outcome === 'defeat' ? '💀' : '🎉'}}</view>
+      <view class="dialog-title">{{result.label}}</view>
+      <view class="dialog-sub">获得金币：🪙 +{{result.reward}}</view>
+      <view class="dialog-btn" bindtap="closeResult">继续</view>
+    </view>
+  </view>
+</view>

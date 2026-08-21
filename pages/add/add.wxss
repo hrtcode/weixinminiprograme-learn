@@ -1,0 +1,59 @@
+/* pages/add/add.wxss */
+.page {
+  padding: 24rpx 24rpx 160rpx;
+}
+.form-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 16rpx 28rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.field {
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f3ead9;
+}
+.field:last-child {
+  border-bottom: none;
+}
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #8a5a2b;
+  font-weight: bold;
+  margin-bottom: 14rpx;
+}
+.input {
+  font-size: 28rpx;
+  color: #5b4636;
+  padding: 12rpx 0;
+}
+.textarea {
+  width: 100%;
+  height: 160rpx;
+  font-size: 28rpx;
+  color: #5b4636;
+  box-sizing: border-box;
+}
+.picker {
+  font-size: 28rpx;
+  color: #5b4636;
+  background: #fff6e6;
+  border-radius: 14rpx;
+  padding: 18rpx 20rpx;
+}
+.tip {
+  font-size: 22rpx;
+  color: #b08968;
+  margin: 20rpx 8rpx;
+  line-height: 1.6;
+}
+.submit-btn {
+  background: #f0a868;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(240, 168, 104, 0.5);
+}

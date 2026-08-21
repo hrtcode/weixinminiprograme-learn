@@ -1,0 +1,35 @@
+<!-- pages/add/add.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="form-card">
+    <view class="field">
+      <text class="label">面包名称 *</text>
+      <input class="input" placeholder="例如：分数除法法则" value="{{name}}" bindinput="onName" maxlength="30" />
+    </view>
+
+    <view class="field">
+      <text class="label">知识点 / 答案</text>
+      <textarea class="textarea" placeholder="写下这个错题的做法或知识点内容" value="{{content}}" bindinput="onContent" maxlength="500" />
+    </view>
+
+    <view class="field">
+      <text class="label">难度（复习周期）</text>
+      <picker mode="selector" range="{{diffOptions}}" range-key="label" value="{{diffIndex}}" bindchange="onDiff">
+        <view class="picker">{{currentDiffLabel}} ▾</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">自测题（可选）</text>
+      <input class="input" placeholder="复烤时要回答的题目" value="{{quiz}}" bindinput="onQuiz" maxlength="100" />
+    </view>
+
+    <view class="field">
+      <text class="label">自测题答案（可选）</text>
+      <input class="input" placeholder="答案，用于判断有没有答对" value="{{answer}}" bindinput="onAnswer" maxlength="100" />
+    </view>
+  </view>
+
+  <view class="tip">💡 没填自测题也没关系，复烤时会出一道随机小题考考你～</view>
+  <view class="submit-btn" bindtap="submit">🔥 放进烤箱</view>
+</view>

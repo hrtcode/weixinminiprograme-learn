@@ -1,0 +1,68 @@
+<!-- pages/stats/stats.wxml -->
+<view class="page">
+  <pet-island />
+  <view class="header">
+    <view class="title">📊 我的工坊</view>
+    <view class="sub">看看你的烘焙战绩</view>
+  </view>
+
+  <!-- 打卡 -->
+  <view class="card checkin-card">
+    <view class="checkin-info">
+      <view class="checkin-streak">🔥 连续 {{checkin.streak}} 天</view>
+      <view class="checkin-best">最长 {{checkin.best}} 天</view>
+    </view>
+    <view class="checkin-btn {{checkin.todayChecked ? 'done' : ''}}" bindtap="doCheckin">
+      {{checkin.todayChecked ? '今日已打卡 ✓' : '今日打卡'}}
+    </view>
+  </view>
+
+  <!-- 数据 -->
+  <view class="stat-grid">
+    <view class="stat-box">
+      <text class="num">{{stats.created}}</text>
+      <text class="lab">累计烤面包</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{stats.reheated}}</text>
+      <text class="lab">累计复烤</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">{{stats.sandwiches}}</text>
+      <text class="lab">三明治</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">🪙{{quest.coins}}</text>
+      <text class="lab">降妖金币</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">❤️{{quest.hp}}</text>
+      <text class="lab">生命值</text>
+    </view>
+    <view class="stat-box">
+      <text class="num">⚔️{{quest.defeated}}</text>
+      <text class="lab">击败妖怪</text>
+    </view>
+  </view>
+
+  <!-- 成就 -->
+  <view class="card">
+    <view class="card-title">🏆 成就</view>
+    <view class="ach-list">
+      <view wx:for="{{achievements}}" wx:key="name" class="ach-row {{item.done ? '' : 'locked'}}">
+        <view class="ach-icon">{{item.done ? item.icon : '🔒'}}</view>
+        <view class="ach-info">
+          <view class="ach-name">{{item.name}}</view>
+          <view class="ach-desc">{{item.desc}}</view>
+        </view>
+        <view class="ach-state">{{item.done ? '已解锁' : '未解锁'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 冷知识宝箱 -->
+  <view wx:if="{{quest.treasures.length > 0}}" class="card">
+    <view class="card-title">🎁 六年级冷知识宝箱</view>
+    <view wx:for="{{quest.treasures}}" wx:key="*this" class="treasure-row">💡 {{item}}</view>
+  </view>
+</view>

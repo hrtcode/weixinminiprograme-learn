@@ -1,0 +1,74 @@
+/* pages/stats/stats.wxss */
+.page { padding: 32rpx 32rpx 60rpx; }
+.header { text-align: center; padding: 16rpx 0 8rpx; }
+.title { font-size: 44rpx; font-weight: bold; color: #8a5a2b; }
+.sub { font-size: 24rpx; color: #b08968; margin-top: 8rpx; }
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.card-title { font-size: 30rpx; font-weight: bold; color: #8a5a2b; margin-bottom: 16rpx; }
+
+.checkin-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+.checkin-streak { font-size: 34rpx; font-weight: bold; color: #8a5a2b; }
+.checkin-best { font-size: 22rpx; color: #b08968; margin-top: 4rpx; }
+.checkin-btn {
+  background: #f0a868;
+  color: #fff;
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+.checkin-btn.done { background: #d8c9b2; }
+
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.stat-box {
+  width: 31%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 0;
+  margin-bottom: 16rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.num { font-size: 40rpx; font-weight: bold; color: #8a5a2b; }
+.lab { display: block; font-size: 22rpx; color: #b08968; margin-top: 6rpx; }
+
+.ach-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f6eee0;
+}
+.ach-row:last-child { border-bottom: none; }
+.ach-row.locked { opacity: 0.55; }
+.ach-icon { font-size: 44rpx; margin-right: 16rpx; }
+.ach-info { flex: 1; }
+.ach-name { font-size: 28rpx; font-weight: bold; color: #5b4636; }
+.ach-desc { font-size: 22rpx; color: #b08968; margin-top: 2rpx; }
+.ach-state { font-size: 22rpx; color: #8bc34a; }
+.ach-row.locked .ach-state { color: #b08968; }
+
+.treasure-row {
+  font-size: 26rpx;
+  color: #5b4636;
+  line-height: 1.6;
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #f6eee0;
+}
+.treasure-row:last-child { border-bottom: none; }

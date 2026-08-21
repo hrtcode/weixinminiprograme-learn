@@ -1,0 +1,115 @@
+/* pages/sandwich/sandwich.wxss */
+.page {
+  padding: 40rpx 32rpx 80rpx;
+}
+.hero {
+  text-align: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 44rpx 24rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.hero-emoji {
+  font-size: 110rpx;
+}
+.hero-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #8a5a2b;
+  margin-top: 12rpx;
+}
+.hero-sub {
+  font-size: 24rpx;
+  color: #b08968;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+.stat-box {
+  width: 31%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 26rpx 0;
+  text-align: center;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.num {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #8a5a2b;
+}
+.lab {
+  font-size: 22rpx;
+  color: #b08968;
+  margin-top: 6rpx;
+}
+
+.make-btn {
+  margin-top: 36rpx;
+  background: #f0a868;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(240, 168, 104, 0.5);
+}
+.use-btn {
+  margin-top: 24rpx;
+  background: #8bc34a;
+  color: #fff;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+.disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+.hint {
+  font-size: 22rpx;
+  color: #b08968;
+  margin: 24rpx 8rpx;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.rest-card {
+  margin-top: 40rpx;
+  text-align: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx 28rpx;
+  box-shadow: 0 6rpx 16rpx rgba(180, 140, 90, 0.15);
+}
+.rest-emoji {
+  font-size: 100rpx;
+}
+.rest-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8a5a2b;
+  margin-top: 12rpx;
+}
+.rest-timer {
+  font-size: 88rpx;
+  font-weight: bold;
+  color: #ef7d54;
+  margin: 20rpx 0;
+  font-variant-numeric: tabular-nums;
+}
+.rest-sub {
+  font-size: 24rpx;
+  color: #b08968;
+  line-height: 1.6;
+}
